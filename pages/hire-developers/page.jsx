@@ -88,7 +88,7 @@ function Arrow({ className = "" }) {
   );
 }
 
-export default function HireDevelopersPage({ initialRole = "" }) {
+export default function HireDevelopersPage() {
   return (
     <div className="hire-motion">
       <section className="relative overflow-hidden bg-[#101a15] text-white">
@@ -450,7 +450,7 @@ export default function HireDevelopersPage({ initialRole = "" }) {
               </span>
             </div>
           </div>
-          <DeveloperRequestForm initialRole={initialRole} />
+          <DeveloperRequestForm />
         </div>
       </section>
     </div>

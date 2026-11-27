@@ -1,14 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const roleOptions = [
+  "Blockchain engineer",
+  "Smart contract / Solidity developer",
+  "Web3 frontend developer",
+  "Frontend engineer",
+  "Backend engineer",
+  "Cloud & DevOps engineer",
+  "AI & data engineer",
+  "QA automation engineer",
+  "Other / not sure",
+];
 
 const inputClass =
   "mt-2 h-12 w-full rounded-[12px] border border-white/15 bg-white/[.06] px-4 text-[14px] text-white outline-none transition placeholder:text-white/30 focus:border-brand focus:ring-4 focus:ring-brand/10";
 const labelClass = "block text-[12px] font-bold text-white/75";
 
-export default function DeveloperRequestForm({ initialRole = "" }) {
+export default function DeveloperRequestForm() {
   const [message, setMessage] = useState("");
-  const [selectedRole, setSelectedRole] = useState(initialRole);
+  const [selectedRole, setSelectedRole] = useState("");
+
+  useEffect(() => {
+    const requestedRole = new URLSearchParams(window.location.search).get(
+      "role",
+    );
+    if (roleOptions.includes(requestedRole)) setSelectedRole(requestedRole);
+  }, []);
 
   function submitRequest(event) {
     event.preventDefault();
@@ -99,17 +118,11 @@ export default function DeveloperRequestForm({ initialRole = "" }) {
             <option className="text-ink" value="">
               Select a role
             </option>
-            <option className="text-ink">Blockchain engineer</option>
-            <option className="text-ink">
-              Smart contract / Solidity developer
-            </option>
-            <option className="text-ink">Web3 frontend developer</option>
-            <option className="text-ink">Frontend engineer</option>
-            <option className="text-ink">Backend engineer</option>
-            <option className="text-ink">Cloud &amp; DevOps engineer</option>
-            <option className="text-ink">AI &amp; data engineer</option>
-            <option className="text-ink">QA automation engineer</option>
-            <option className="text-ink">Other / not sure</option>
+            {roleOptions.map((role) => (
+              <option className="text-ink" key={role}>
+                {role}
+              </option>
+            ))}
           </select>
         </label>
         <label className={labelClass}>

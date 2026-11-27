@@ -93,7 +93,7 @@ const linkForMenu = (group, title) => {
     "Education / EdTech": "education-edtech",
     "Real Estate / PropTech": "real-estate-proptech",
     "SaaS & Startups": "saas-startups",
-    "Client Logos": "testimonials?logos=1",
+    "Client Logos": "testimonials-logos",
     "About Us": "about",
     "AI-First Company": "ai-first",
     "How We Work": "how-we-work",
@@ -105,7 +105,7 @@ const linkForMenu = (group, title) => {
     "White papers & Ebooks": "whitepapers",
     Blogs: "blog",
   };
-  if (title === "Client Logos") return "/testimonials?logos=1";
+  if (title === "Client Logos") return "/testimonials-logos";
   const slug =
     slugs[title] ||
     title

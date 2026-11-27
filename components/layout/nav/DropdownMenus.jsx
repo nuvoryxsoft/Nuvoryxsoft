@@ -124,7 +124,7 @@ function BrandTile({ position, children }) {
 const customers = [
   ["Case Studies", "Outcomes we have delivered", "/case-studies"],
   ["Testimonials", "In our clients’ own words", "/testimonials"],
-  ["Client Logos", "Who we work with", "/testimonials?logos=1"],
+  ["Client Logos", "Who we work with", "/testimonials-logos"],
 ];
 
 const company = [

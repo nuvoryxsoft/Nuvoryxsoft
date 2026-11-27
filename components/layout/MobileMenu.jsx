@@ -50,7 +50,7 @@ const groups = [
     links: [
       ["Case Studies", "/case-studies"],
       ["Testimonials", "/testimonials"],
-      ["Client Logos", "/testimonials?logos=1"],
+      ["Client Logos", "/testimonials-logos"],
     ],
   },
   {
