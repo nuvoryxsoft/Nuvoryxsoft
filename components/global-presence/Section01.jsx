@@ -2303,24 +2303,6 @@ export default function Section01() {
                 </svg>{" "}
                 535 Mission St, 14th Floor, San Francisco, CA 94105
               </span>
-              <span className="flex gap-3">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="lucide lucide-phone h-5 w-5 shrink-0 text-brand"
-                  aria-hidden="true"
-                >
-                  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
-                </svg>{" "}
-                +1 (415) 555-0142
-              </span>
             </div>
           </div>
         </div>

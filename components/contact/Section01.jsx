@@ -51,7 +51,7 @@ export default function Section01() {
             </p>
             <div className="mt-10 flex flex-col gap-3">
               <a
-                href="mailto:hello@nuvoryx.com"
+                href="mailto:contact.nuvoryxsoft@gmail.com"
                 className="group flex items-center gap-4 rounded-[18px] border border-line bg-white p-4 transition-colors hover:border-brand"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-forest text-brand">
@@ -74,7 +74,7 @@ export default function Section01() {
                 </span>
                 <div>
                   <div className="text-[13px] text-muted">Email</div>
-                  <div className="font-bold">hello@nuvoryx.com</div>
+                  <div className="font-bold">contact.nuvoryxsoft@gmail.com</div>
                 </div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +94,7 @@ export default function Section01() {
                 </svg>
               </a>
               <a
-                href="tel:+14155550142"
+                href="tel:+923233134479"
                 className="group flex items-center gap-4 rounded-[18px] border border-line bg-white p-4 transition-colors hover:border-brand"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-forest text-brand">
@@ -116,7 +116,7 @@ export default function Section01() {
                 </span>
                 <div>
                   <div className="text-[13px] text-muted">Phone</div>
-                  <div className="font-bold">+1 (415) 555-0142</div>
+                  <div className="font-bold">+923233134479</div>
                 </div>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

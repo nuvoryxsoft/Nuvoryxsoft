@@ -1565,7 +1565,7 @@ export default function LandingInteractions() {
         });
       const recipient = /apply|career/i.test(formTitle)
         ? "careers@nuvoryx.com"
-        : "hello@nuvoryx.com";
+        : "contact.nuvoryxsoft@gmail.com";
       const subject = isNewsletter
         ? "Newsletter subscription request"
         : `${formTitle} request`;

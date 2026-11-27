@@ -100,7 +100,7 @@ export default function Section01() {
       project,
     ].join("\n");
     setDraftHref(
-      `mailto:hello@nuvoryx.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
     );
   }
 

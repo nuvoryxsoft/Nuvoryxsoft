@@ -263,8 +263,8 @@ export default function MobileMenu() {
           </Link>
           <div className="mt-4 flex items-center justify-between text-[13px] text-muted">
             <span>English (EN)</span>
-            <a href="mailto:hello@nuvoryx.com" className="font-bold text-ink">
-              hello@nuvoryx.com
+            <a href="mailto:contact.nuvoryxsoft@gmail.com" className="font-bold text-ink">
+              contact.nuvoryxsoft@gmail.com
             </a>
           </div>
         </div>

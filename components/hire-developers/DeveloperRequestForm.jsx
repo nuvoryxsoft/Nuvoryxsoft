@@ -48,9 +48,9 @@ export default function DeveloperRequestForm() {
       values.get("details"),
     ].join("\n");
     setMessage(
-      "Your email app should open with the request ready to send. If it doesn’t, email hello@nuvoryx.com.",
+      "Your email app should open with the request ready to send. If it doesn’t, email contact.nuvoryxsoft@gmail.com.",
     );
-    window.location.href = `mailto:hello@nuvoryx.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (

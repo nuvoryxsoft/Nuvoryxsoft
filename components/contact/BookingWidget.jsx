@@ -51,7 +51,7 @@ export default function BookingWidget() {
     : "";
   const requestHref =
     selectedDay && selectedTime
-      ? `mailto:hello@nuvoryx.com?subject=${encodeURIComponent("Consultation time request")}&body=${encodeURIComponent(emailBody)}`
+      ? `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent("Consultation time request")}&body=${encodeURIComponent(emailBody)}`
       : undefined;
 
   return (

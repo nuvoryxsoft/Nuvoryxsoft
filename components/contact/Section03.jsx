@@ -7,7 +7,6 @@ const offices = [
     name: "San Francisco",
     country: "US",
     address: "535 Mission St, 14th Floor, San Francisco, CA 94105",
-    phone: "+1 (415) 555-0142",
     left: "17%",
     top: "40%",
   },
@@ -42,7 +41,10 @@ const offices = [
   {
     name: "Lahore",
     country: "PK",
-    address: "Arfa Software Technology Park, Lahore",
+    address:
+      "419, Main Boulevard PIA road, E block, Block E Pia Housing Scheme, Lahore, 54000",
+    phone: "+923233134479",
+    email: "contact.nuvoryxsoft@gmail.com",
     left: "67%",
     top: "42%",
   },
@@ -2243,11 +2245,39 @@ export default function Section03() {
                     </span>
                     {selected && (
                       <span className="mt-1 block text-[14px] text-white/65">
-                        {office.address}
-                        {office.phone && (
+                        {office.name === "Lahore" ? (
                           <>
-                            <br />
-                            {office.phone}
+                            <span className="mt-2 block">
+                              <span className="font-semibold text-white/80">
+                                Address
+                              </span>
+                              <br />
+                              {office.address}
+                            </span>
+                            <span className="mt-2 block">
+                              <span className="font-semibold text-white/80">
+                                Phone
+                              </span>
+                              <br />
+                              {office.phone}
+                            </span>
+                            <span className="mt-2 block">
+                              <span className="font-semibold text-white/80">
+                                Email
+                              </span>
+                              <br />
+                              {office.email}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            {office.address}
+                            {office.phone && (
+                              <>
+                                <br />
+                                {office.phone}
+                              </>
+                            )}
                           </>
                         )}
                       </span>
