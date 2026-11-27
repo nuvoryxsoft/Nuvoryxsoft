@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { createPortal, flushSync } from "react-dom";
 import { serviceCatalog } from "@/data/serviceCatalog.mjs";
-import { industryCatalog } from "@/data/industryCatalog.mjs";
+import { industryCatalog, industrySlug } from "@/data/industryCatalog.mjs";
 import ServicesMegaMenu from "@/components/layout/ServicesMegaMenu";
 import DropdownMenus from "@/components/layout/nav/DropdownMenus";
 
@@ -152,7 +152,9 @@ function bindServiceCategoryFilter() {
       tabs.forEach((tab) => {
         const selected = tab.textContent.trim() === label;
         tab.setAttribute("aria-selected", selected ? "true" : "false");
-        tab.className = selected ? selectedServiceTabClass : idleServiceTabClass;
+        tab.className = selected
+          ? selectedServiceTabClass
+          : idleServiceTabClass;
       });
       const visible = [];
       cards.forEach((card) => {
@@ -165,10 +167,9 @@ function bindServiceCategoryFilter() {
         if (show) visible.push(card);
       });
       visible.forEach((card, index) => {
-        card.querySelector("div.bg-forest")?.classList.toggle(
-          "lg:order-2",
-          index % 2 === 1,
-        );
+        card
+          .querySelector("div.bg-forest")
+          ?.classList.toggle("lg:order-2", index % 2 === 1);
       });
       syncPill();
     };
@@ -190,7 +191,8 @@ function bindServiceCategoryFilter() {
     tabs.forEach((tab) => resizeObserver.observe(tab));
     document.fonts?.ready.then(() => syncPill());
     apply(
-      tabs.find((tab) => tab.getAttribute("aria-selected") === "true")
+      tabs
+        .find((tab) => tab.getAttribute("aria-selected") === "true")
         ?.textContent.trim() || "All",
     );
     cleanups.push(() => {
@@ -504,11 +506,29 @@ function CookieNotice({ onClose }) {
             Accept all
           </span>
           <span className="relative grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-brand text-ink">
-            <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-[220%]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              className="absolute h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-[220%]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
-            <svg viewBox="0 0 24 24" className="absolute h-3.5 w-3.5 -translate-x-[220%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              className="absolute h-3.5 w-3.5 -translate-x-[220%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
@@ -1043,9 +1063,8 @@ export default function LandingInteractions() {
         header.classList.remove("-translate-y-full");
         header.classList.add("translate-y-0");
       }
-      const serviceBar = document
-        .querySelector('[role="tablist"]')
-        ?.parentElement;
+      const serviceBar =
+        document.querySelector('[role="tablist"]')?.parentElement;
       if (serviceBar?.classList.contains("sticky")) {
         serviceBar.style.top = header?.classList.contains("-translate-y-full")
           ? "0px"
@@ -1151,11 +1170,7 @@ export default function LandingInteractions() {
         image.src = `https://images.unsplash.com/${industryPhotos[titleText]}?auto=format&fit=crop&w=1200&q=75`;
       }
       const explore = panel.querySelector("a[href^='/industries/']");
-      const slug = titleText
-        .toLowerCase()
-        .replace(/&/g, "and")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "");
+      const slug = industrySlug(titleText);
       if (explore) {
         explore.href = `/industries/${slug}`;
         explore.textContent = `Explore ${titleText}`;
@@ -1322,18 +1337,30 @@ export default function LandingInteractions() {
           popover.hidden = true;
           popover.className =
             "absolute right-0 top-12 z-50 w-44 animate-fade-up rounded-2xl border border-line bg-white p-1.5 shadow-lift";
+          const languageNote = document.createElement("p");
+          languageNote.className =
+            "px-3 py-2 text-[11px] leading-snug text-muted";
+          languageNote.textContent =
+            "English is currently the only available language.";
+          popover.append(languageNote);
           ["English", "العربية", "Deutsch", "Português"].forEach(
             (language, index) => {
               const option = document.createElement("button");
               option.type = "button";
-              option.className =
-                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[14px] font-semibold hover:bg-paper";
+              option.className = `flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[14px] font-semibold ${index === 0 ? "hover:bg-paper" : "cursor-not-allowed text-ink/40"}`;
+              option.disabled = index !== 0;
+              option.setAttribute("aria-pressed", String(index === 0));
               option.append(document.createTextNode(language));
               if (index === 0) {
                 const check = document.createElement("span");
                 check.className = "text-brand";
                 check.textContent = "✓";
                 option.append(check);
+              } else {
+                const unavailable = document.createElement("span");
+                unavailable.className = "text-[10px] font-medium text-muted";
+                unavailable.textContent = "Coming soon";
+                option.append(unavailable);
               }
               option.addEventListener("click", () => {
                 popover.hidden = true;
@@ -1406,21 +1433,12 @@ export default function LandingInteractions() {
     const onSubmit = (event) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement)) return;
+      if (form.hasAttribute("data-standalone-submit")) return;
+      if (form.querySelector('[aria-label="Search query"]')) return;
       event.preventDefault();
-      const contactForm = Boolean(form.querySelector("textarea"));
-      const button = form.querySelector(
-        'button[type="submit"],button:not([type])',
+      const contactForm = Boolean(
+        form.querySelector('input[placeholder="Jane"]'),
       );
-      if (!contactForm) {
-        if (button) {
-          button.disabled = true;
-          button.textContent = "You’re subscribed";
-        }
-        window.setTimeout(() => {
-          window.location.assign("/newsletter-confirmed");
-        }, 700);
-        return;
-      }
       const fieldError = (control, message) => {
         const label = control.closest("label") || control.parentElement;
         if (!label) return;
@@ -1443,16 +1461,6 @@ export default function LandingInteractions() {
           );
         }
       };
-      const clearFieldError = (control) => {
-        const label = control.closest("label") || control.parentElement;
-        label?.querySelector(":scope > [data-field-error]")?.remove();
-        control.removeAttribute("aria-invalid");
-        control.classList.remove(
-          "!border-[#C23434]",
-          "focus:!border-[#C23434]",
-          "focus:!ring-[#C23434]/15",
-        );
-      };
       const controls = [...form.querySelectorAll("input,select,textarea")];
       let firstInvalid = null;
       const fail = (control, message) => {
@@ -1461,6 +1469,50 @@ export default function LandingInteractions() {
       };
       const byPlaceholder = (value) =>
         controls.find((control) => control.placeholder === value);
+      const formTitle =
+        form.querySelector("h2,h3")?.textContent?.trim() ||
+        form.closest("section")?.querySelector("h2,h3")?.textContent?.trim() ||
+        "Website request";
+      const isNewsletter =
+        /newsletter|brief/i.test(formTitle) ||
+        (controls.length === 1 && controls[0].type === "email");
+      if (!contactForm) {
+        controls.forEach((control) => {
+          const label = control.closest("label");
+          const isRequired =
+            control.required ||
+            Boolean(label?.innerText.includes("*")) ||
+            (isNewsletter && control.type === "email");
+          if (control.type === "email") {
+            if (!control.value.trim() && isRequired)
+              fail(control, "This field is required.");
+            else if (
+              control.value.trim() &&
+              !/^\S+@\S+\.\S+$/.test(control.value.trim())
+            )
+              fail(control, "Enter a valid email address.");
+            return;
+          }
+          if (control.type === "file") {
+            const file = control.files?.[0];
+            if (!file && isRequired) fail(control, "Please choose a file.");
+            else if (file && file.size > 5 * 1024 * 1024)
+              fail(control, "File must be 5 MB or smaller.");
+            else if (file && !/\.(pdf|docx?)$/i.test(file.name))
+              fail(control, "Choose a PDF or DOCX file.");
+            return;
+          }
+          if (!isRequired) return;
+          if (control.type === "checkbox" && !control.checked)
+            fail(control, "Please check this box to continue.");
+          else if (!control.value?.trim())
+            fail(control, "This field is required.");
+        });
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+      }
       const first = byPlaceholder("Jane");
       const last = byPlaceholder("Cooper");
       const email = byPlaceholder("jane@company.com");
@@ -1492,13 +1544,62 @@ export default function LandingInteractions() {
         firstInvalid.focus();
         return;
       }
-      if (button) {
-        button.disabled = true;
-        button.textContent = "Sending…";
+
+      const fileControl = controls.find((control) => control.type === "file");
+      const hasFileInput = Boolean(fileControl);
+      const values = controls
+        .filter(
+          (control) =>
+            control.type !== "checkbox" &&
+            control.type !== "file" &&
+            control.value?.trim(),
+        )
+        .map((control) => {
+          const label =
+            control.closest("label")?.innerText ||
+            control.getAttribute("aria-label") ||
+            control.placeholder ||
+            control.name ||
+            "Details";
+          return `${label.replace(/\s+/g, " ").replace(/\*/g, "").trim()}: ${control.value.trim()}`;
+        });
+      const recipient = /apply|career/i.test(formTitle)
+        ? "careers@nuvoryx.com"
+        : "hello@nuvoryx.com";
+      const subject = isNewsletter
+        ? "Newsletter subscription request"
+        : `${formTitle} request`;
+      const bodyParts = [
+        values.join("\n") || "Please contact me about this request.",
+      ];
+      if (hasFileInput)
+        bodyParts.push(
+          "Please attach your CV / résumé to this email before sending.",
+        );
+      const body = bodyParts.join("\n\n");
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      let status = form.nextElementSibling;
+      if (!status?.hasAttribute("data-form-status")) {
+        status = document.createElement("p");
+        status.dataset.formStatus = "true";
+        status.className = "mt-3 text-[13px] font-medium text-forest";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        form.insertAdjacentElement("afterend", status);
       }
-      window.setTimeout(() => {
-        window.location.assign("/thank-you");
-      }, 700);
+      status.replaceChildren();
+      status.append(
+        document.createTextNode(
+          hasFileInput
+            ? "Your email app can open a draft to careers@nuvoryx.com. Attach your CV to the draft; nothing is sent until you choose Send. "
+            : "Your email app can open a prefilled request. Nothing is sent until you choose Send. ",
+        ),
+      );
+      const draftLink = document.createElement("a");
+      draftLink.href = mailto;
+      draftLink.textContent = "Open email draft";
+      draftLink.className = "ml-1 font-bold underline underline-offset-2";
+      status.append(draftLink);
     };
     const onInput = (event) => {
       const control = event.target;
@@ -1593,8 +1694,7 @@ export default function LandingInteractions() {
       <CookieNotice />
       {chatOpen && <ChatPanel onClose={() => setChatVisibility(false)} />}
       {servicesHost && createPortal(<ServicesMegaMenu />, servicesHost)}
-      {menuHost &&
-        createPortal(<DropdownMenus group={menuGroup} />, menuHost)}
+      {menuHost && createPortal(<DropdownMenus group={menuGroup} />, menuHost)}
     </>
   );
 }

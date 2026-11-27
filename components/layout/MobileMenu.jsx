@@ -256,10 +256,10 @@ export default function MobileMenu() {
         </div>
         <div className="border-t border-line p-5">
           <Link
-            href="/book-consultation"
+            href="/hire-developers"
             className="inline-flex h-[52px] w-full items-center justify-center rounded-full bg-brand px-6 font-display text-[14.5px] font-semibold text-ink"
           >
-            Book a Free Consultation
+            Hire a Developer
           </Link>
           <div className="mt-4 flex items-center justify-between text-[13px] text-muted">
             <span>English (EN)</span>

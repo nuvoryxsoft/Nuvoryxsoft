@@ -1,4 +1,63 @@
+"use client";
+
+import { useState } from "react";
+
+const offices = [
+  {
+    name: "San Francisco",
+    country: "US",
+    address: "535 Mission St, 14th Floor, San Francisco, CA 94105",
+    phone: "+1 (415) 555-0142",
+    left: "17%",
+    top: "40%",
+  },
+  {
+    name: "New York",
+    country: "US",
+    address: "28 W 23rd St, New York, NY 10010",
+    left: "27%",
+    top: "37%",
+  },
+  {
+    name: "London",
+    country: "UK",
+    address: "1 Finsbury Avenue, London EC2M 2PF",
+    left: "47.5%",
+    top: "28%",
+  },
+  {
+    name: "Lisbon",
+    country: "PT",
+    address: "Av. da Liberdade 110, 1250-146 Lisboa",
+    left: "45.5%",
+    top: "36%",
+  },
+  {
+    name: "Dubai",
+    country: "AE",
+    address: "Dubai Internet City, Building 3, Dubai",
+    left: "62%",
+    top: "45%",
+  },
+  {
+    name: "Lahore",
+    country: "PK",
+    address: "Arfa Software Technology Park, Lahore",
+    left: "67%",
+    top: "42%",
+  },
+  {
+    name: "Singapore",
+    country: "SG",
+    address: "1 Raffles Place, #20-01, Singapore 048616",
+    left: "77%",
+    top: "58%",
+  },
+];
+
 export default function Section03() {
+  const [selectedOffice, setSelectedOffice] = useState("San Francisco");
+
   return (
     <section className="bg-ink text-white py-20 md:py-28 lg:py-32 relative">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
@@ -2116,273 +2175,87 @@ export default function Section03() {
                   opacity="0.18"
                 ></circle>
               </svg>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="San Francisco"
-                style={{ left: "17%", top: "40%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 animate-ping"></span>
-                <span className="relative block rounded-full border-2 border-ink h-4 w-4 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-brand text-ink opacity-100">
-                  San Francisco
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="New York"
-                style={{ left: "27%", top: "37%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  New York
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="London"
-                style={{ left: "47.5%", top: "28%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  London
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="Lisbon"
-                style={{ left: "45.5%", top: "36%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  Lisbon
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="Dubai"
-                style={{ left: "62%", top: "45%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  Dubai
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="Lahore"
-                style={{ left: "67%", top: "42%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  Lahore
-                </span>
-              </button>
-              <button
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-                aria-label="Singapore"
-                style={{ left: "77%", top: "58%" }}
-              >
-                <span className="absolute inset-0 -m-2 rounded-full bg-brand/40 opacity-0"></span>
-                <span className="relative block rounded-full border-2 border-ink h-3 w-3 bg-brand"></span>
-                <span className="absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity bg-white/10 text-white opacity-0 group-hover:opacity-100">
-                  Singapore
-                </span>
-              </button>
+              {offices.map((office) => {
+                const selected = selectedOffice === office.name;
+                return (
+                  <button
+                    key={office.name}
+                    type="button"
+                    className="group absolute -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    aria-label={`Select ${office.name} office`}
+                    aria-pressed={selected}
+                    onClick={() => setSelectedOffice(office.name)}
+                    style={{ left: office.left, top: office.top }}
+                  >
+                    <span
+                      className={`absolute inset-0 -m-2 rounded-full bg-brand/40 ${selected ? "animate-ping" : "opacity-0"}`}
+                    />
+                    <span
+                      className={`relative block rounded-full border-2 border-ink bg-brand ${selected ? "h-4 w-4" : "h-3 w-3"}`}
+                    />
+                    <span
+                      className={`absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold transition-opacity ${selected ? "bg-brand text-ink opacity-100" : "bg-white/10 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
+                    >
+                      {office.name}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors bg-forest">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-brand"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  San Francisco{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    US
+          <div
+            role="group"
+            aria-label="Office locations"
+            className="flex flex-col gap-2"
+          >
+            {offices.map((office) => {
+              const selected = selectedOffice === office.name;
+              return (
+                <button
+                  key={office.name}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedOffice(office.name)}
+                  className={`flex items-start gap-4 rounded-2xl p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${selected ? "bg-forest" : "hover:bg-white/5"}`}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`mt-0.5 h-5 w-5 shrink-0 ${selected ? "text-brand" : "text-white/40"}`}
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>
+                    <span className="block font-bold">
+                      {office.name}
+                      <span className="ml-1 font-mono text-[11px] text-white/50">
+                        {office.country}
+                      </span>
+                    </span>
+                    {selected && (
+                      <span className="mt-1 block text-[14px] text-white/65">
+                        {office.address}
+                        {office.phone && (
+                          <>
+                            <br />
+                            {office.phone}
+                          </>
+                        )}
+                      </span>
+                    )}
                   </span>
-                </div>
-                <div className="mt-1 text-[14px] text-white/65">
-                  535 Mission St, 14th Floor, San Francisco, CA 94105
-                  <br />
-                  +1 (415) 555-0142
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  New York{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    US
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  London{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    UK
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  Lisbon{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    PT
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  Dubai{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    AE
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  Lahore{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    PK
-                  </span>
-                </div>
-              </div>
-            </button>
-            <button className="flex items-start gap-4 rounded-2xl p-4 text-left transition-colors hover:bg-white/5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-map-pin mt-0.5 h-5 w-5 shrink-0 text-white/40"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <div className="font-bold">
-                  Singapore{" "}
-                  <span className="ml-1 font-mono text-[11px] text-white/50">
-                    SG
-                  </span>
-                </div>
-              </div>
-            </button>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

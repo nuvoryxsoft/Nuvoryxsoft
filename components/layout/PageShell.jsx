@@ -5,7 +5,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import FloatingActions from "@/components/layout/FloatingActions";
 import LandingInteractions from "@/components/layout/LandingInteractions";
 
-export default function PageShell({ children }) {
+export default function PageShell({ children, hideFloatingActions = false }) {
   return (
     <>
       <SkipLink />
@@ -15,7 +15,7 @@ export default function PageShell({ children }) {
         <div className="animate-page">{children}</div>
       </main>
       <SiteFooter />
-      <FloatingActions />
+      {!hideFloatingActions && <FloatingActions />}
       <LandingInteractions />
     </>
   );

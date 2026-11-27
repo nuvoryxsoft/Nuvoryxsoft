@@ -1,7 +1,121 @@
+"use client";
+
+import { useState } from "react";
+
+const services = [
+  "AI & Data Innovation",
+  "Engineering",
+  "Advisory & Strategy",
+  "Cybersecurity",
+  "Optimization & Quality",
+  "Cloud & Infrastructure",
+  "Digital Experience",
+  "Business Process Services",
+];
+const stages = [
+  "Just an idea",
+  "Planning / scoping",
+  "Existing product to improve",
+  "Need extra capacity",
+];
+const steps = ["Your project", "Scope & budget", "Your details", "Review"];
+const inputClass =
+  "mt-2 h-12 w-full rounded-[14px] border border-line bg-white px-4 text-[15px] text-ink outline-none transition focus:border-forest focus:ring-4 focus:ring-brand/20";
+const labelClass = "block text-[13.5px] font-bold text-ink";
+
 export default function Section01() {
+  const [step, setStep] = useState(1);
+  const [selectedServices, setSelectedServices] = useState([]);
+  const [stage, setStage] = useState("");
+  const [project, setProject] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [budget, setBudget] = useState("");
+  const [details, setDetails] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    consent: false,
+  });
+  const [error, setError] = useState("");
+  const [draftHref, setDraftHref] = useState("");
+
+  function updateDetail(event) {
+    const { name, value, checked, type } = event.target;
+    setDetails((current) => ({
+      ...current,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    setError("");
+  }
+
+  function continueStep(event) {
+    event.preventDefault();
+    if (step === 1 && (!selectedServices.length || !stage)) {
+      setError("Choose at least one service and the stage you’re at.");
+      return;
+    }
+    if (step === 2) {
+      if (project.trim().length < 20) {
+        setError("Please describe your project in at least 20 characters.");
+        return;
+      }
+      if (!timeline || !budget) {
+        setError("Choose an expected timeline and budget range.");
+        return;
+      }
+    }
+    if (step === 3) {
+      if (!details.name.trim() || !details.company.trim()) {
+        setError("Enter your name and company to continue.");
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(details.email.trim())) {
+        setError("Enter a valid work email address.");
+        return;
+      }
+      if (!details.consent) {
+        setError("Please agree to the privacy notice to continue.");
+        return;
+      }
+    }
+    setError("");
+    setStep((current) => Math.min(current + 1, 4));
+  }
+
+  function prepareRequest(event) {
+    event.preventDefault();
+    const subject = "Consultation request";
+    const body = [
+      `Name: ${details.name}`,
+      `Work email: ${details.email}`,
+      `Company: ${details.company}`,
+      `Phone: ${details.phone || "Not provided"}`,
+      `Services: ${selectedServices.join(", ")}`,
+      `Project stage: ${stage}`,
+      `Expected timeline: ${timeline}`,
+      `Budget range: ${budget}`,
+      "",
+      "Project details:",
+      project,
+    ].join("\n");
+    setDraftHref(
+      `mailto:hello@nuvoryx.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    );
+  }
+
+  function toggleService(service) {
+    setSelectedServices((current) =>
+      current.includes(service)
+        ? current.filter((item) => item !== service)
+        : [...current, service],
+    );
+    setError("");
+  }
+
   return (
     <section className="min-h-[calc(100vh-72px)] bg-paper">
-      <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8 py-12">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-12 md:px-8">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-semibold text-muted"
@@ -9,371 +123,411 @@ export default function Section01() {
           <a href="/" className="hover:text-ink">
             Home
           </a>
-          <span className="flex items-center gap-1.5">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-chevron-right h-3.5 w-3.5 opacity-60"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-            <span className="text-ink">Book a Consultation</span>
-          </span>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink">Book a Consultation</span>
         </nav>
+
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-forest to-ink p-8 text-white md:p-10 lg:sticky lg:top-28 lg:self-start">
-            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/30 blur-3xl"></div>
+          <aside className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-forest to-ink p-8 text-white md:p-10 lg:sticky lg:top-28 lg:self-start">
+            <div
+              aria-hidden="true"
+              className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
+            />
             <div className="relative">
               <span className="inline-flex items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[0.18em] text-white/60">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-brand"
                   aria-hidden="true"
-                ></span>
+                />
                 Free consultation
               </span>
               <h1 className="mt-5 text-[34px] sm:text-[44px]">
                 Get a tailored plan in 3 days.
               </h1>
               <p className="mt-4 text-white/70">
-                Answer a few questions (about 2 minutes). We’ll come back with a
-                recommended approach, team and estimate.
+                Share a few details about your project. We’ll review your goals
+                and follow up to arrange a conversation.
               </p>
               <ul className="mt-8 flex flex-col gap-3 text-[15px]">
-                <li className="flex items-center gap-3">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-check h-4 w-4 text-brand"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>{" "}
-                  45-minute call with a senior architect
-                </li>
-                <li className="flex items-center gap-3">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-check h-4 w-4 text-brand"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>{" "}
-                  Written recommendation &amp; estimate
-                </li>
-                <li className="flex items-center gap-3">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-check h-4 w-4 text-brand"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>{" "}
-                  NDA available on request
-                </li>
-                <li className="flex items-center gap-3">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-check h-4 w-4 text-brand"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>{" "}
-                  No obligation, ever
-                </li>
+                {[
+                  "45-minute call with a senior architect",
+                  "Written recommendation & estimate",
+                  "NDA available on request",
+                  "No obligation, ever",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="text-brand" aria-hidden="true">
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ))}
               </ul>
               <div className="mt-10 flex items-center gap-3 border-t border-white/15 pt-6">
                 <div className="flex -space-x-3">
-                  <img
-                    alt=""
-                    className="h-10 w-10 rounded-full border-2 border-forest object-cover"
-                    src="/agency-assets/64fc47639d5c3f087c78903c57faf4827168ba7fa8c8cd1e3e86bc6eb4c8f79d.jpg"
-                  />
-                  <img
-                    alt=""
-                    className="h-10 w-10 rounded-full border-2 border-forest object-cover"
-                    src="/agency-assets/d7422bed27487716b559bb42b8b297972b5209268cdead958a64a38f19ae7c18.jpg"
-                  />
-                  <img
-                    alt=""
-                    className="h-10 w-10 rounded-full border-2 border-forest object-cover"
-                    src="/agency-assets/c78fe39cfa6d3b8fe9ea80fec6107fd74c9d5f60a871f7a07abcfddfa241218c.jpg"
-                  />
+                  {[
+                    "/agency-assets/64fc47639d5c3f087c78903c57faf4827168ba7fa8c8cd1e3e86bc6eb4c8f79d.jpg",
+                    "/agency-assets/d7422bed27487716b559bb42b8b297972b5209268cdead958a64a38f19ae7c18.jpg",
+                    "/agency-assets/c78fe39cfa6d3b8fe9ea80fec6107fd74c9d5f60a871f7a07abcfddfa241218c.jpg",
+                  ].map((src) => (
+                    <img
+                      key={src}
+                      alt=""
+                      className="h-10 w-10 rounded-full border-2 border-forest object-cover"
+                      src={src}
+                    />
+                  ))}
                 </div>
                 <div className="text-[13.5px] text-white/70">
                   Our architects reply within 1 business day
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
+
           <div className="rounded-[28px] border border-line bg-white p-6 shadow-soft md:p-10">
-            <ol className="flex items-center gap-2" aria-label="Progress">
-              <li className="flex flex-1 items-center gap-2">
-                <span
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold transition-colors bg-brand text-ink"
-                  aria-current="step"
-                >
-                  1
-                </span>
-                <span className="hidden text-[13px] font-bold md:block text-ink">
-                  Your project
-                </span>
-                <span className="h-[2px] flex-1 rounded-full bg-line"></span>
-              </li>
-              <li className="flex flex-1 items-center gap-2">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold transition-colors bg-paper text-ink/40">
-                  2
-                </span>
-                <span className="hidden text-[13px] font-bold md:block text-muted">
-                  Scope &amp; budget
-                </span>
-                <span className="h-[2px] flex-1 rounded-full bg-line"></span>
-              </li>
-              <li className="flex flex-1 items-center gap-2">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold transition-colors bg-paper text-ink/40">
-                  3
-                </span>
-                <span className="hidden text-[13px] font-bold md:block text-muted">
-                  Your details
-                </span>
-                <span className="h-[2px] flex-1 rounded-full bg-line"></span>
-              </li>
-              <li className="flex flex-1 items-center gap-2">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold transition-colors bg-paper text-ink/40">
-                  4
-                </span>
-                <span className="hidden text-[13px] font-bold md:block text-muted">
-                  Review
-                </span>
-              </li>
+            <ol
+              className="flex items-center gap-2"
+              aria-label="Consultation request progress"
+            >
+              {steps.map((label, index) => {
+                const number = index + 1;
+                return (
+                  <li
+                    key={label}
+                    className="flex min-w-0 flex-1 items-center gap-2"
+                  >
+                    <span
+                      aria-current={step === number ? "step" : undefined}
+                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold transition-colors ${step === number ? "bg-brand text-ink" : step > number ? "bg-forest text-white" : "bg-paper text-ink/40"}`}
+                    >
+                      {step > number ? "✓" : number}
+                    </span>
+                    <span
+                      className={`hidden truncate text-[13px] font-bold md:block ${step === number ? "text-ink" : "text-muted"}`}
+                    >
+                      {label}
+                    </span>
+                    {number < steps.length && (
+                      <span className="h-[2px] min-w-2 flex-1 rounded-full bg-line" />
+                    )}
+                  </li>
+                );
+              })}
             </ol>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-paper md:hidden">
               <div
                 className="h-full bg-brand transition-all"
-                style={{ width: "25%" }}
-              ></div>
+                style={{ width: `${step * 25}%` }}
+              />
             </div>
-            <div className="mt-10 animate-fade-up">
-              <div className="flex flex-col gap-8">
-                <div>
-                  <h2 className="text-[24px]">What can we help with?</h2>
-                  <p className="mt-1 text-[14.5px] text-muted">
-                    Select all that apply.
-                  </p>
-                  <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      AI &amp; Data Innovation
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Engineering
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Advisory &amp; Strategy
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Cybersecurity
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Optimization &amp; Quality
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Cloud &amp; Infrastructure
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Digital Experience
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Business Process Services
-                    </button>
+
+            <form data-standalone-submit noValidate onSubmit={prepareRequest}>
+              <div className="mt-10 min-h-[370px] animate-fade-up" key={step}>
+                {step === 1 && (
+                  <div className="flex flex-col gap-8">
+                    <fieldset>
+                      <legend className="text-[24px] font-semibold">
+                        What can we help with?
+                      </legend>
+                      <p className="mt-1 text-[14.5px] text-muted">
+                        Select all that apply.
+                      </p>
+                      <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                        {services.map((service) => {
+                          const selected = selectedServices.includes(service);
+                          return (
+                            <button
+                              key={service}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => toggleService(service)}
+                              className={`flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all ${selected ? "border-forest bg-forest text-white" : "border-line bg-white hover:border-ink/40"}`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 ${selected ? "border-brand bg-brand text-ink" : "border-ink/20"}`}
+                              >
+                                {selected ? "✓" : ""}
+                              </span>
+                              {service}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend className="text-[18px] font-semibold">
+                        Where are you today?
+                      </legend>
+                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {stages.map((item) => (
+                          <button
+                            key={item}
+                            type="button"
+                            aria-pressed={stage === item}
+                            onClick={() => {
+                              setStage(item);
+                              setError("");
+                            }}
+                            className={`flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all ${stage === item ? "border-forest bg-forest text-white" : "border-line bg-white hover:border-ink/40"}`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${stage === item ? "border-brand bg-brand" : "border-ink/20"}`}
+                            />
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
                   </div>
-                </div>
-                <div>
-                  <h3 className="text-[18px]">Where are you today?</h3>
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Just an idea
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Planning / scoping
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Existing product to improve
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed="false"
-                      className="flex items-center gap-2 rounded-2xl border px-4 py-3 text-left text-[14.5px] font-bold transition-all border-line bg-white hover:border-ink/40"
-                    >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20"></span>
-                      Need extra capacity
-                    </button>
+                )}
+
+                {step === 2 && (
+                  <div className="flex flex-col gap-5">
+                    <div>
+                      <h2 className="text-[24px]">Scope &amp; budget</h2>
+                      <p className="mt-1 text-[14.5px] text-muted">
+                        A rough estimate is fine. We’ll confirm details
+                        together.
+                      </p>
+                    </div>
+                    <label className={labelClass}>
+                      What are you looking to build or improve? *
+                      <textarea
+                        className={`${inputClass} min-h-32 py-3`}
+                        minLength={20}
+                        value={project}
+                        onChange={(event) => {
+                          setProject(event.target.value);
+                          setError("");
+                        }}
+                        placeholder="Describe the goal, key requirements or challenge…"
+                      />
+                    </label>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <label className={labelClass}>
+                        When would you like to start? *
+                        <select
+                          className={inputClass}
+                          value={timeline}
+                          onChange={(event) => {
+                            setTimeline(event.target.value);
+                            setError("");
+                          }}
+                        >
+                          <option value="">Choose a timeline</option>
+                          <option>As soon as possible</option>
+                          <option>Within 1–3 months</option>
+                          <option>Within 3–6 months</option>
+                          <option>More than 6 months</option>
+                          <option>Just exploring</option>
+                        </select>
+                      </label>
+                      <label className={labelClass}>
+                        Estimated budget *
+                        <select
+                          className={inputClass}
+                          value={budget}
+                          onChange={(event) => {
+                            setBudget(event.target.value);
+                            setError("");
+                          }}
+                        >
+                          <option value="">Choose a range</option>
+                          <option>Under $25k</option>
+                          <option>$25k–$75k</option>
+                          <option>$75k–$250k</option>
+                          <option>$250k–$1M</option>
+                          <option>$1M+</option>
+                          <option>Not sure yet</option>
+                        </select>
+                      </label>
+                    </div>
                   </div>
-                </div>
+                )}
+
+                {step === 3 && (
+                  <div className="flex flex-col gap-5">
+                    <div>
+                      <h2 className="text-[24px]">Your details</h2>
+                      <p className="mt-1 text-[14.5px] text-muted">
+                        Who should we contact about this project?
+                      </p>
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <label className={labelClass}>
+                        Full name *
+                        <input
+                          className={inputClass}
+                          name="name"
+                          autoComplete="name"
+                          value={details.name}
+                          onChange={updateDetail}
+                        />
+                      </label>
+                      <label className={labelClass}>
+                        Work email *
+                        <input
+                          className={inputClass}
+                          name="email"
+                          autoComplete="email"
+                          type="email"
+                          value={details.email}
+                          onChange={updateDetail}
+                        />
+                      </label>
+                      <label className={labelClass}>
+                        Company *
+                        <input
+                          className={inputClass}
+                          name="company"
+                          autoComplete="organization"
+                          value={details.company}
+                          onChange={updateDetail}
+                        />
+                      </label>
+                      <label className={labelClass}>
+                        Phone{" "}
+                        <span className="font-normal text-muted">
+                          (optional)
+                        </span>
+                        <input
+                          className={inputClass}
+                          name="phone"
+                          autoComplete="tel"
+                          type="tel"
+                          value={details.phone}
+                          onChange={updateDetail}
+                        />
+                      </label>
+                    </div>
+                    <label className="mt-2 flex items-start gap-3 text-[13px] leading-relaxed text-muted">
+                      <input
+                        className="mt-1 h-4 w-4 accent-[#05cf45]"
+                        name="consent"
+                        type="checkbox"
+                        checked={details.consent}
+                        onChange={updateDetail}
+                      />
+                      <span>
+                        I agree Nuvoryx may use these details to respond to my
+                        request. See the{" "}
+                        <a
+                          className="font-bold text-ink underline underline-offset-2"
+                          href="/privacy"
+                        >
+                          Privacy Policy
+                        </a>
+                        . *
+                      </span>
+                    </label>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div>
+                    <h2 className="text-[24px]">Review your request</h2>
+                    <p className="mt-1 text-[14.5px] text-muted">
+                      Check the details before preparing an email.
+                    </p>
+                    <dl className="mt-6 divide-y divide-line rounded-2xl border border-line px-5">
+                      {[
+                        ["Services", selectedServices.join(", ")],
+                        ["Project stage", stage],
+                        ["Project", project],
+                        ["Timeline", timeline],
+                        ["Budget", budget],
+                        ["Name", details.name],
+                        ["Email", details.email],
+                        ["Company", details.company],
+                        ["Phone", details.phone || "Not provided"],
+                      ].map(([label, value]) => (
+                        <div
+                          key={label}
+                          className="grid gap-1 py-3 sm:grid-cols-[130px_1fr]"
+                        >
+                          <dt className="text-[12px] font-bold uppercase tracking-wide text-muted">
+                            {label}
+                          </dt>
+                          <dd className="break-words text-[14px] text-ink">
+                            {value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
               </div>
-            </div>
-            <div className="mt-10 flex items-center justify-between border-t border-line pt-6">
-              <button
-                disabled={true}
-                className="flex items-center gap-2 text-[14.5px] font-bold text-ink/70 hover:text-ink disabled:opacity-30"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="lucide lucide-arrow-left h-4 w-4"
-                  aria-hidden="true"
+
+              {error && (
+                <p
+                  role="alert"
+                  className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[13px] font-semibold text-red-700"
                 >
-                  <path d="m12 19-7-7 7-7"></path>
-                  <path d="M19 12H5"></path>
-                </svg>{" "}
-                Back
-              </button>
-              <span className="hidden text-[13px] text-muted sm:block">
-                Step 1 of 4
-              </span>
-              <button className="group/btn relative isolate items-center overflow-hidden rounded-full font-display font-semibold tracking-[-0.01em] whitespace-nowrap select-none transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 inline-flex bg-brand text-ink shadow-[0_12px_32px_-14px_rgba(5,207,69,0.75)] hover:shadow-[0_18px_44px_-12px_rgba(5,207,69,0.95)] h-[52px] text-[14.5px] pl-6 pr-[5px] gap-4">
-                <span
-                  aria-hidden="true"
-                  className="absolute -z-10 aspect-square rounded-full transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] top-[5px] bottom-[5px] right-[5px] bg-forest scale-100 group-hover/btn:scale-[26]"
-                ></span>
-                <span className="relative inline-flex items-center gap-2 transition-colors duration-300 group-hover/btn:text-white mr-auto">
-                  Continue
-                </span>
-                <span className="relative grid shrink-0 place-items-center overflow-hidden rounded-full h-[42px] w-[42px] bg-forest text-white">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-arrow-right absolute transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-[220%] h-4 w-4"
-                    aria-hidden="true"
+                  {error}
+                </p>
+              )}
+              {draftHref && (
+                <p role="status" className="mt-4 text-[13px] text-forest">
+                  Your email app can prepare this request. Nothing is sent until
+                  you choose Send.{" "}
+                  <a
+                    className="font-bold underline underline-offset-2"
+                    href={draftHref}
                   >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-arrow-right absolute -translate-x-[220%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0 h-4 w-4"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
+                    Open email draft
+                  </a>
+                </p>
+              )}
+
+              <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
+                <button
+                  type="button"
+                  disabled={step === 1}
+                  onClick={() => {
+                    setError("");
+                    setDraftHref("");
+                    setStep((current) => Math.max(current - 1, 1));
+                  }}
+                  className="flex items-center gap-2 text-[14.5px] font-bold text-ink/70 transition hover:text-ink disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  ← <span>Back</span>
+                </button>
+                <span className="hidden text-[13px] text-muted sm:block">
+                  Step {step} of 4
                 </span>
-              </button>
-            </div>
+                {step < 4 ? (
+                  <button
+                    type="button"
+                    onClick={continueStep}
+                    className="inline-flex h-[52px] items-center gap-4 rounded-full bg-brand pl-6 pr-2 text-[14.5px] font-bold text-ink shadow-[0_12px_32px_-14px_rgba(5,207,69,0.75)] transition hover:shadow-[0_18px_44px_-12px_rgba(5,207,69,0.95)]"
+                  >
+                    <span>Continue</span>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-[42px] w-[42px] place-items-center rounded-full bg-forest text-white"
+                    >
+                      →
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className="inline-flex h-[52px] items-center gap-4 rounded-full bg-brand pl-6 pr-2 text-[14.5px] font-bold text-ink shadow-[0_12px_32px_-14px_rgba(5,207,69,0.75)] transition hover:shadow-[0_18px_44px_-12px_rgba(5,207,69,0.95)]"
+                  >
+                    <span>Prepare request</span>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-[42px] w-[42px] place-items-center rounded-full bg-forest text-white"
+                    >
+                      →
+                    </span>
+                  </button>
+                )}
+              </div>
+            </form>
           </div>
         </div>
       </div>

@@ -103,15 +103,15 @@ export default function Section02() {
                     <path d="m17 8-5-5-5 5"></path>
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   </svg>
-                  <span className="text-[14px] font-bold">
-                    Click to upload or drag &amp; drop
-                  </span>
+                  <span className="text-[14px] font-bold">Choose a file</span>
                   <span className="text-[12.5px] text-muted">
                     PDF or DOCX, max 5 MB
                   </span>
                   <input
                     accept=".pdf,.doc,.docx"
+                    aria-label="CV / Résumé"
                     className="sr-only"
+                    required
                     type="file"
                   />
                 </label>
