@@ -36,6 +36,7 @@ export default function Section02() {
               <p className="mt-4 text-[14px] text-ink/80">
                 535 Mission St, 14th Floor, San Francisco, CA 94105
               </p>
+              <p className="mt-2 text-[14px] font-bold">+1 (415) 555-0142</p>
             </div>
           </button>
           <button className="text-left">
@@ -98,8 +99,7 @@ export default function Section02() {
               <p className="mt-2 text-[14px] font-bold">+971 4 555 0110</p>
             </div>
           </button>
-          <button className="text-left">
-            <div className="relative rounded-[22px] border shadow-soft bg-white border-line transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-lift h-full p-6">
+          <div className="relative h-full rounded-[22px] border border-line bg-white p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-lift">
               <div className="flex items-center justify-between">
                 <span className="rounded bg-forest px-1.5 py-0.5 font-mono text-[11px] font-bold text-brand">
                   PK
@@ -107,19 +107,12 @@ export default function Section02() {
               </div>
               <h3 className="mt-4 text-[22px]">Lahore</h3>
               <p className="text-[14px] text-muted">Pakistan</p>
-              <p className="mt-4 text-[12.5px] text-muted">Address</p>
-              <p className="text-[14px] text-ink/80">
+              <p className="mt-4 text-[14px] text-ink/80">
                 419, Main Boulevard PIA road, E block, Block E Pia Housing
                 Scheme, Lahore, 54000
               </p>
-              <p className="mt-3 text-[12.5px] text-muted">Phone</p>
-              <p className="text-[14px] font-bold">+923233134479</p>
-              <p className="mt-3 text-[12.5px] text-muted">Email</p>
-              <p className="break-all text-[14px] font-bold">
-                contact.nuvoryxsoft@gmail.com
-              </p>
-            </div>
-          </button>
+              <p className="mt-2 text-[14px] font-bold">+923233134479</p>
+          </div>
           <button className="text-left">
             <div className="relative rounded-[22px] border shadow-soft bg-white border-line transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-brand/60 hover:shadow-lift h-full p-6">
               <div className="flex items-center justify-between">

@@ -62,6 +62,7 @@ const groups = [
       ["Leadership", "/leadership"],
       ["Global Presence", "/global-presence"],
       ["Our Partners / Alliances", "/partners"],
+      ["Hire a Developer", "/hire-developers"],
       ["ESG & Culture", "/esg"],
       ["Newsroom", "/newsroom"],
     ],
@@ -256,10 +257,10 @@ export default function MobileMenu() {
         </div>
         <div className="border-t border-line p-5">
           <Link
-            href="/hire-developers"
+            href="/book-consultation"
             className="inline-flex h-[52px] w-full items-center justify-center rounded-full bg-brand px-6 font-display text-[14.5px] font-semibold text-ink"
           >
-            Hire a Developer
+            Book Free Consultation
           </Link>
           <div className="mt-4 flex items-center justify-between text-[13px] text-muted">
             <span>English (EN)</span>

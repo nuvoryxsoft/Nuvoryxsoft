@@ -134,6 +134,7 @@ const company = [
   ["Leadership", "The people steering Nuvoryx", "/leadership"],
   ["Global Presence", "Seven hubs across four continents", "/global-presence"],
   ["Our Partners / Alliances", "Microsoft, AWS, Google Cloud, OpenAI and more", "/partners"],
+  ["Hire a Developer", "Add a blockchain or software developer to your team", "/hire-developers"],
   ["ESG & Culture", "How we care for people and planet", "/esg"],
   ["Newsroom", "Announcements and press coverage", "/newsroom"],
 ];

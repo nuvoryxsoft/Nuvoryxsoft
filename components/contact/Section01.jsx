@@ -135,6 +135,13 @@ export default function Section01() {
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
               </a>
+              <div className="rounded-[18px] border border-line bg-white p-4">
+                <div className="text-[13px] text-muted">Pakistan office address</div>
+                <p className="mt-1 font-bold leading-relaxed">
+                  419, Main Boulevard PIA road, E block, Block E Pia Housing
+                  Scheme, Lahore, 54000
+                </p>
+              </div>
               <a
                 href="mailto:careers@nuvoryx.com"
                 className="group flex items-center gap-4 rounded-[18px] border border-line bg-white p-4 transition-colors hover:border-brand"

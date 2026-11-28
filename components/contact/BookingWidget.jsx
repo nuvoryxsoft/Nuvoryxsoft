@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createContactMailto, sendWebsiteInquiry } from "@/lib/website-contact";
 
 const TIMES = ["09:00", "10:30", "13:00", "14:30", "16:00"];
 
@@ -32,6 +33,9 @@ export default function BookingWidget() {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [timeZone, setTimeZone] = useState("");
+  const [requestStatus, setRequestStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [useDraftFallback, setUseDraftFallback] = useState(false);
 
   useEffect(() => {
     setDays(getUpcomingWeekdays(new Date()));
@@ -51,8 +55,37 @@ export default function BookingWidget() {
     : "";
   const requestHref =
     selectedDay && selectedTime
-      ? `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent("Consultation time request")}&body=${encodeURIComponent(emailBody)}`
+      ? createContactMailto("Consultation time request", emailBody)
       : undefined;
+
+  async function sendTimeRequest() {
+    if (!selectedDay || !selectedTime || isSending) return;
+    setIsSending(true);
+    setUseDraftFallback(false);
+    setRequestStatus("Sending your preferred time to Nuvoryx…");
+    try {
+      await sendWebsiteInquiry({
+        source: "Consultation booking request",
+        subject: "Consultation time request",
+        fields: {
+          "Preferred date": formatDate(selectedDay, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          }),
+          "Preferred time": selectedTime,
+          "Time zone": timeZone,
+        },
+      });
+      setRequestStatus("Your preferred time was sent. We’ll confirm availability by email.");
+    } catch (error) {
+      setRequestStatus(error.message);
+      setUseDraftFallback(true);
+    } finally {
+      setIsSending(false);
+    }
+  }
 
   return (
     <div className="rounded-[28px] border border-line bg-white p-6 shadow-soft md:p-8">
@@ -135,18 +168,20 @@ export default function BookingWidget() {
       </fieldset>
 
       {requestHref ? (
-        <a
-          href={requestHref}
+        <button
+          type="button"
+          onClick={sendTimeRequest}
+          disabled={isSending}
           className="mt-6 inline-flex h-[52px] w-full items-center justify-between rounded-full bg-brand pl-6 pr-3 text-[14.5px] font-bold text-ink shadow-[0_12px_32px_-14px_rgba(5,207,69,0.75)] transition hover:shadow-[0_18px_44px_-12px_rgba(5,207,69,0.95)]"
         >
-          <span>Request this time by email</span>
+          <span>{isSending ? "Sending request…" : "Request this time by email"}</span>
           <span
             aria-hidden="true"
             className="grid h-[42px] w-[42px] place-items-center rounded-full bg-forest text-white"
           >
             →
           </span>
-        </a>
+        </button>
       ) : (
         <button
           type="button"
@@ -166,9 +201,15 @@ export default function BookingWidget() {
         className="mt-3 text-center text-[12.5px] text-muted"
         aria-live="polite"
       >
-        Choose a preferred time. We’ll confirm availability by email; this does
-        not book a meeting yet.
+        {requestStatus || "Choose a preferred time. We’ll confirm availability by email; this does not book a meeting yet."}
       </p>
+      {useDraftFallback && !isSending && requestHref ? (
+        <p className="mt-2 text-center text-[12px] text-muted">
+          <a className="font-bold underline" href={requestHref}>
+            Open an email draft instead.
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

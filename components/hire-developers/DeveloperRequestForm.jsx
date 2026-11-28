@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createContactMailto, sendWebsiteInquiry } from "@/lib/website-contact";
 
 const roleOptions = [
   "Blockchain engineer",
@@ -20,6 +21,8 @@ const labelClass = "block text-[12px] font-bold text-white/75";
 
 export default function DeveloperRequestForm() {
   const [message, setMessage] = useState("");
+  const [draftHref, setDraftHref] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedRole, setSelectedRole] = useState("");
 
   useEffect(() => {
@@ -29,12 +32,13 @@ export default function DeveloperRequestForm() {
     if (roleOptions.includes(requestedRole)) setSelectedRole(requestedRole);
   }, []);
 
-  function submitRequest(event) {
+  async function submitRequest(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const values = new FormData(form);
     const subject = `Developer request — ${values.get("role")}`;
+    const fields = Object.fromEntries(values.entries());
     const body = [
       `Name: ${values.get("name")}`,
       `Work email: ${values.get("email")}`,
@@ -47,10 +51,25 @@ export default function DeveloperRequestForm() {
       "Project details:",
       values.get("details"),
     ].join("\n");
-    setMessage(
-      "Your email app should open with the request ready to send. If it doesn’t, email contact.nuvoryxsoft@gmail.com.",
-    );
-    window.location.href = `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setIsSubmitting(true);
+    setDraftHref("");
+    setMessage("Sending your developer request…");
+    try {
+      await sendWebsiteInquiry({
+        source: "Hire a Developer",
+        subject,
+        email: values.get("email"),
+        fields,
+      });
+      setMessage("Your developer request has been sent. We’ll be in touch soon.");
+      form.reset();
+      setSelectedRole("");
+    } catch (error) {
+      setMessage(error.message);
+      setDraftHref(createContactMailto(subject, body));
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -189,9 +208,10 @@ export default function DeveloperRequestForm() {
       <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
+          disabled={isSubmitting}
           className="group inline-flex h-13 min-h-13 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3 font-display text-[13px] font-bold text-ink transition hover:shadow-[0_10px_35px_-12px_rgba(5,207,69,.9)]"
         >
-          Request a match{" "}
+          {isSubmitting ? "Sending request…" : "Request a match"}{" "}
           <span
             aria-hidden="true"
             className="transition-transform group-hover:translate-x-1"
@@ -203,7 +223,7 @@ export default function DeveloperRequestForm() {
           id="request-note"
           className="text-[11px] leading-relaxed text-white/40"
         >
-          Opens a prefilled email to Nuvoryx. Nothing is sent until you send it.
+          Your request is sent securely to the Nuvoryx team.
         </span>
       </div>
       <p
@@ -213,6 +233,17 @@ export default function DeveloperRequestForm() {
         className="mt-4 min-h-5 text-[12px] text-brand"
       >
         {message}
+        {draftHref ? (
+          <>
+            {" "}
+            <a
+              className="font-bold underline underline-offset-2"
+              href={draftHref}
+            >
+              Open an email draft instead.
+            </a>
+          </>
+        ) : null}
       </p>
     </form>
   );

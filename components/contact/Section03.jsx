@@ -44,7 +44,6 @@ const offices = [
     address:
       "419, Main Boulevard PIA road, E block, Block E Pia Housing Scheme, Lahore, 54000",
     phone: "+923233134479",
-    email: "contact.nuvoryxsoft@gmail.com",
     left: "67%",
     top: "42%",
   },
@@ -2213,77 +2212,53 @@ export default function Section03() {
             {offices.map((office) => {
               const selected = selectedOffice === office.name;
               return (
-                <button
+                <div
                   key={office.name}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSelectedOffice(office.name)}
-                  className={`flex items-start gap-4 rounded-2xl p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${selected ? "bg-forest" : "hover:bg-white/5"}`}
+                  className={`rounded-2xl p-4 transition-colors ${selected ? "bg-forest" : "hover:bg-white/5"}`}
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`mt-0.5 h-5 w-5 shrink-0 ${selected ? "text-brand" : "text-white/40"}`}
-                    aria-hidden="true"
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setSelectedOffice(office.name)}
+                    className="flex w-full items-start gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
-                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <span>
-                    <span className="block font-bold">
-                      {office.name}
-                      <span className="ml-1 font-mono text-[11px] text-white/50">
-                        {office.country}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`mt-0.5 h-5 w-5 shrink-0 ${selected ? "text-brand" : "text-white/40"}`}
+                      aria-hidden="true"
+                    >
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>
+                      <span className="block font-bold">
+                        {office.name}
+                        <span className="ml-1 font-mono text-[11px] text-white/50">
+                          {office.country}
+                        </span>
                       </span>
-                    </span>
-                    {selected && (
-                      <span className="mt-1 block text-[14px] text-white/65">
-                        {office.name === "Lahore" ? (
-                          <>
-                            <span className="mt-2 block">
-                              <span className="font-semibold text-white/80">
-                                Address
-                              </span>
-                              <br />
-                              {office.address}
-                            </span>
-                            <span className="mt-2 block">
-                              <span className="font-semibold text-white/80">
-                                Phone
-                              </span>
+                      {selected && (
+                        <span className="mt-1 block text-[14px] text-white/65">
+                          {office.address}
+                          {office.phone && (
+                            <>
                               <br />
                               {office.phone}
-                            </span>
-                            <span className="mt-2 block">
-                              <span className="font-semibold text-white/80">
-                                Email
-                              </span>
-                              <br />
-                              {office.email}
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            {office.address}
-                            {office.phone && (
-                              <>
-                                <br />
-                                {office.phone}
-                              </>
-                            )}
-                          </>
-                        )}
-                      </span>
-                    )}
-                  </span>
-                </button>
+                            </>
+                          )}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </div>
               );
             })}
           </div>

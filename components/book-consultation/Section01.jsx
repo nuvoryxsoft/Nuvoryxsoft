@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createContactMailto, sendWebsiteInquiry } from "@/lib/website-contact";
 
 const services = [
   "AI & Data Innovation",
@@ -39,6 +40,8 @@ export default function Section01() {
   });
   const [error, setError] = useState("");
   const [draftHref, setDraftHref] = useState("");
+  const [submissionStatus, setSubmissionStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function updateDetail(event) {
     const { name, value, checked, type } = event.target;
@@ -83,7 +86,7 @@ export default function Section01() {
     setStep((current) => Math.min(current + 1, 4));
   }
 
-  function prepareRequest(event) {
+  async function prepareRequest(event) {
     event.preventDefault();
     const subject = "Consultation request";
     const body = [
@@ -99,9 +102,35 @@ export default function Section01() {
       "Project details:",
       project,
     ].join("\n");
-    setDraftHref(
-      `mailto:contact.nuvoryxsoft@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    );
+    setIsSubmitting(true);
+    setError("");
+    setDraftHref("");
+    setSubmissionStatus("Sending your consultation request…");
+    try {
+      await sendWebsiteInquiry({
+        source: "Book Free Consultation",
+        subject,
+        email: details.email,
+        fields: {
+          Name: details.name,
+          "Work email": details.email,
+          Company: details.company,
+          Phone: details.phone || "Not provided",
+          Services: selectedServices.join(", "),
+          "Project stage": stage,
+          "Expected timeline": timeline,
+          "Budget range": budget,
+          "Project details": project,
+        },
+      });
+      setSubmissionStatus("Your consultation request has been sent. We’ll be in touch soon.");
+    } catch (sendError) {
+      setSubmissionStatus("");
+      setError(sendError.message);
+      setDraftHref(createContactMailto(subject, body));
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function toggleService(service) {
@@ -430,7 +459,7 @@ export default function Section01() {
                   <div>
                     <h2 className="text-[24px]">Review your request</h2>
                     <p className="mt-1 text-[14.5px] text-muted">
-                      Check the details before preparing an email.
+                      Check the details before sending your request.
                     </p>
                     <dl className="mt-6 divide-y divide-line rounded-2xl border border-line px-5">
                       {[
@@ -471,14 +500,18 @@ export default function Section01() {
               )}
               {draftHref && (
                 <p role="status" className="mt-4 text-[13px] text-forest">
-                  Your email app can prepare this request. Nothing is sent until
-                  you choose Send.{" "}
+                  {error}{" "}
                   <a
                     className="font-bold underline underline-offset-2"
                     href={draftHref}
                   >
-                    Open email draft
+                    Open an email draft instead
                   </a>
+                </p>
+              )}
+              {submissionStatus && (
+                <p role="status" aria-live="polite" className="mt-4 text-[13px] text-forest">
+                  {submissionStatus}
                 </p>
               )}
 
@@ -515,9 +548,10 @@ export default function Section01() {
                 ) : (
                   <button
                     type="submit"
+                    disabled={isSubmitting || Boolean(submissionStatus)}
                     className="inline-flex h-[52px] items-center gap-4 rounded-full bg-brand pl-6 pr-2 text-[14.5px] font-bold text-ink shadow-[0_12px_32px_-14px_rgba(5,207,69,0.75)] transition hover:shadow-[0_18px_44px_-12px_rgba(5,207,69,0.95)]"
                   >
-                    <span>Prepare request</span>
+                    <span>{isSubmitting ? "Sending request…" : submissionStatus ? "Request sent" : "Send request"}</span>
                     <span
                       aria-hidden="true"
                       className="grid h-[42px] w-[42px] place-items-center rounded-full bg-forest text-white"

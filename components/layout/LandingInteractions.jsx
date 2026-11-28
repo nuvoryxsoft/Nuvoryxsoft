@@ -7,6 +7,7 @@ import { serviceCatalog } from "@/data/serviceCatalog.mjs";
 import { industryCatalog, industrySlug } from "@/data/industryCatalog.mjs";
 import ServicesMegaMenu from "@/components/layout/ServicesMegaMenu";
 import DropdownMenus from "@/components/layout/nav/DropdownMenus";
+import { CONTACT_EMAIL, createContactMailto, sendWebsiteInquiry } from "@/lib/website-contact";
 
 const heroSlides = [
   {
@@ -1563,9 +1564,8 @@ export default function LandingInteractions() {
             "Details";
           return `${label.replace(/\s+/g, " ").replace(/\*/g, "").trim()}: ${control.value.trim()}`;
         });
-      const recipient = /apply|career/i.test(formTitle)
-        ? "careers@nuvoryx.com"
-        : "contact.nuvoryxsoft@gmail.com";
+      const careerForm = /apply|career/i.test(formTitle);
+      const recipient = careerForm ? "careers@nuvoryx.com" : CONTACT_EMAIL;
       const subject = isNewsletter
         ? "Newsletter subscription request"
         : `${formTitle} request`;
@@ -1577,7 +1577,10 @@ export default function LandingInteractions() {
           "Please attach your CV / résumé to this email before sending.",
         );
       const body = bodyParts.join("\n\n");
-      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = createContactMailto(subject, body).replace(
+        CONTACT_EMAIL,
+        recipient,
+      );
       let status = form.nextElementSibling;
       if (!status?.hasAttribute("data-form-status")) {
         status = document.createElement("p");
@@ -1586,6 +1589,56 @@ export default function LandingInteractions() {
         status.setAttribute("role", "status");
         status.setAttribute("aria-live", "polite");
         form.insertAdjacentElement("afterend", status);
+      }
+      if (!hasFileInput) {
+        const fields = Object.fromEntries(
+          controls
+            .filter(
+              (control) =>
+                control.type !== "checkbox" &&
+                control.type !== "file" &&
+                control.value?.trim(),
+            )
+            .map((control) => {
+              const label =
+                control.closest("label")?.innerText ||
+                control.getAttribute("aria-label") ||
+                control.placeholder ||
+                control.name ||
+                "Details";
+              return [
+                label.replace(/\s+/g, " ").replace(/\*/g, "").trim(),
+                control.value.trim(),
+              ];
+            }),
+        );
+        const senderEmail = controls.find(
+          (control) => control.type === "email",
+        )?.value;
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        status.textContent = "Sending your request…";
+        sendWebsiteInquiry({
+          source: formTitle,
+          subject,
+          email: senderEmail,
+          fields,
+        })
+          .then(() => {
+            status.textContent = "Thanks — your request has been sent to Nuvoryx.";
+            form.reset();
+          })
+          .catch((error) => {
+            status.replaceChildren(
+              document.createTextNode(`${error.message} `),
+            );
+            const fallback = document.createElement("a");
+            fallback.href = mailto;
+            fallback.textContent = "Open an email draft instead.";
+            fallback.className = "font-bold underline underline-offset-2";
+            status.append(fallback);
+          });
+        return;
       }
       status.replaceChildren();
       status.append(
